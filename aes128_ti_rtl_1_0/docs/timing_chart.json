@@ -1,0 +1,162 @@
+{
+  "signal": [
+    {
+      "name": "CLK",
+      "wave": "p......................"
+    },
+
+    {},
+    ["State Array",
+      {
+        "name": "AddRoundKey",
+        "wave": "23459245234523450......",
+        "data": [
+          "State0","State1","State2","State3",
+          "State4","State5","State6","State7",
+          "State8","State9","StateA","StateB",
+          "StateC","StateD","StateE","StateF"
+        ]
+      },
+      {
+        "name": "2->4 Reshare",
+        "wave": "3459245234523450.......",
+        "data": [
+          "State1","State2","State3",
+          "State4","State5","State6","State7",
+          "State8","State9","StateA","StateB",
+          "StateC","StateD","StateE","StateF"
+        ]
+      },
+      {
+        "name": "3->2 Reduce",
+        "wave": "0..23459245234523450...",
+        "data": [
+          "State0","State1","State2","State3",
+          "State4","State5","State6","State7",
+          "State8","State9","StateA","StateB",
+          "StateC","StateD","StateE","StateF"
+        ]
+      }
+    ],
+
+    {},
+    ["Shared S-box",
+      {
+        "name": "Input",
+        "wave": "2345924523452345034520.",
+        "data": [
+          "State0","State1","State2","State3",
+          "State4","State5","State6","State7",
+          "State8","State9","StateA","StateB",
+          "StateC","StateD","StateE","StateF",
+          "KeyD","KeyE","KeyF","KeyC"
+        ]
+      },
+      {
+        "name": "Output",
+        "wave": "0.234592452345234503452",
+        "data": [
+          "State0","State1","State2","State3",
+          "State4","State5","State6","State7",
+          "State8","State9","StateA","StateB",
+          "StateC","StateD","StateE","StateF",
+          "KeyD","KeyE","KeyF","KeyC"
+        ]
+      }
+    ],
+
+    {},
+    ["Key Array",
+      {
+        "name": "Round Key -> State",
+        "wave": "23459245234523450......",
+        "data": [
+          "Key0","Key1","Key2","Key3",
+          "Key4","Key5","Key6","Key7",
+          "Key8","Key9","KeyA","KeyB",
+          "KeyC","KeyD","KeyE","KeyF"
+        ]
+      },
+      {
+        "name": "2->4 Reshare",
+        "wave": "0...............34520..",
+        "data": [
+          "KeyD","KeyE","KeyF","KeyC"
+        ]
+      }
+    ],
+
+    {},
+    ["Control signals",
+      {
+        "name": "sig1",
+        "wave": "1...............0......"
+      },
+      {
+        "name": "sig2",
+        "wave": "0..1...............0..."
+      },
+      {
+        "name": "state_normalshift_en",
+        "wave": "1.................0...."
+      },
+      {
+        "name": "shiftrows_en",
+        "wave": "0.................10..."
+      },
+      {
+        "name": "mixcolumns_en",
+        "wave": "0..................1..."
+      },
+      {
+        "name": "sig3",
+        "wave": "1..01..01..01..0......."
+      },
+      {
+        "name": "sig4",
+        "wave": "0...............1...0.."
+      },
+      {
+        "name": "sig5",
+        "wave": "0................1...0."
+      },
+      {
+        "name": "sig6",
+        "wave": "10..................1.."
+      },
+      {
+        "name": "key_normalshift_en",
+        "wave": "1...............0......"
+      },
+      {
+        "name": "keytofourshare_en",
+        "wave": "0...............1....0."
+      },
+      {
+        "name": "k13_self",
+        "wave": "0...............10....."
+      },
+      {
+        "name": "sendkeytosbox_en",
+        "wave": "0................1...0."
+      },
+      {
+        "name": "reckeyfromsbox_en",
+        "wave": "0..................1..."
+      },
+      {
+        "name": "rconxor_en",
+        "wave": "0..................10.."
+      }
+    ]
+  ],
+
+  "head": {
+    "text": "TI AES-128 — One Round",
+    "tick": 1
+  },
+
+  "config": {
+    "hscale": 1.5
+  }
+}
