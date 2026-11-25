@@ -204,7 +204,6 @@ Note that the LFSR is intended for experimental use and is not a cryptographical
 ### Documentation
 
 * [Architecture and implementation](./aes128_ti_rtl_1_0/docs/architecture.md)
-* [AXI4-Lite interface specification](./aes128_ti_rtl_1_0/docs/axi_interface.md)
 * [Verification and simulation](./aes128_ti_rtl_1_0/docs/verification.md)
 
 The IP packaging, block design validation, and out-of-context synthesis have been verified using Vivado 2024.2.

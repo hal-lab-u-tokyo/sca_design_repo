@@ -1,5 +1,4 @@
 // 32-bit AXI4-Lite register bank. C_S_AXI_ADDR_WIDTH must be at least 6.
-// See docs/axi_interface.md for the register map and command semantics.
 module aes128_ti_rtl_v1_0_S_AXI #(
     parameter integer C_S_AXI_ADDR_WIDTH = 6
 ) (
