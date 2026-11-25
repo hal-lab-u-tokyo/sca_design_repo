@@ -20,6 +20,7 @@ Please check the address map in the generated IP core.
 * aist_aes_core: A wrapper module for the AES-128 encryption core developed by AIST
 * googlevault_aes_core: A wrapper module for the AES encryption core released for Google ProjectVault, supporting AES-128, AES-192, and AES-256 encryption.
 * aes128_rsm_rtl: RTL implementation of AES-128 encryption with the RSM masking scheme
+* aes128_ti_rtl: RTL implementation of AES-128 encryption with the Threshold Implementation (TI) masking scheme
 
 Some files are copyrighted and licensed by the original authors.
 Please see [LICENSE-3RD-PARTY](LICENSE-3RD-PARTY) for details.
@@ -157,6 +158,56 @@ Its address map is similar to the AIST core wrapper as follows:
 The valid range of the `rotate` register is from 0 to 15.
 Like the other IP cores, it has an output port `o_running` to indicate the encryption process is running.
 
+## aes128_ti_rtl
+
+`aes128_ti_rtl_1_0` directory can be added as an IP repository for Vivado.
+
+This is an RTL implementation of AES-128 encryption with a first-order Threshold Implementation (TI) masking scheme, based on the raw implementation described in Chapter 7 of Bilgin's dissertation, *Threshold Implementations as Countermeasure Against Higher-Order Differential Power Analysis* (2015).
+
+The implementation adopts a byte-serial architecture with a single shared TI S-box for both the round transformations and the key schedule.
+
+The IP core has an AXI4-Lite slave port. The memory-mapped registers are as follows:
+
+| Address | Width | Description |
+|:---:|:---:|:---:|
+| `BASE` + `0x00` | 128 bit | Key (R/W) |
+| `BASE` + `0x10` | 128 bit | Plaintext (R/W) |
+| `BASE` + `0x20` | 128 bit | Ciphertext (R) |
+| `BASE` + `0x30` | 32 bit | Command |
+| `BASE` + `0x34` | 32 bit | Status (R) |
+| `BASE` + `0x38` | 64 bit | PRNG seed (R/W) |
+
+The command register is formatted as follows:
+
+| 31:4 | 3 | 2 | 1 | 0 |
+|:---:|:---:|:---:|:---:|:---:|
+| Reserved | Clear rejected | Clear done | Seed load | Start |
+
+The status register is formatted as follows:
+
+| 31:4 | 3 | 2 | 1 | 0 |
+|:---:|:---:|:---:|:---:|:---:|
+| Reserved | Rejected | Done | Ready | Busy |
+
+The output port `o_running` is asserted during randomness precomputation and encryption, and can be used for triggering the oscilloscope. The output port `o_ready` indicates whether the IP core is ready to accept a new encryption request.
+
+### External trigger
+
+The IP core supports an external trigger input port `i_external_trigger`. This feature can be enabled by setting the IP parameter `ENABLE_EXTERNAL_TRIGGER` in the IP customization GUI in Vivado block design. The feature is disabled by default.
+
+### Randomness generation
+
+The implementation uses a 64-bit LFSR to generate masking values. Random values are precomputed before encryption to separate LFSR switching activity from AES execution.
+
+Note that the LFSR is intended for experimental use and is not a cryptographically secure random number generator.
+
+### Documentation
+
+* [Architecture and implementation](./aes128_ti_rtl_1_0/docs/architecture.md)
+* [AXI4-Lite interface specification](./aes128_ti_rtl_1_0/docs/axi_interface.md)
+* [Verification and simulation](./aes128_ti_rtl_1_0/docs/verification.md)
+
+The IP packaging, block design validation, and out-of-context synthesis have been verified using Vivado 2024.2.
 
 # License
 

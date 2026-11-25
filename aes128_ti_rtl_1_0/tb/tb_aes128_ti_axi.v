@@ -2,10 +2,11 @@
 
 module tb_aes128_ti_axi;
     parameter integer ENABLE_EXTERNAL_TRIGGER = 1;
+    parameter integer C_S_AXI_ADDR_WIDTH = 12;
     reg clk = 0;
     always #5 clk = ~clk;
     reg reset_n = 0;
-    reg [7:0] awaddr = 0, araddr = 0;
+    reg [C_S_AXI_ADDR_WIDTH-1:0] awaddr = 0, araddr = 0;
     reg awvalid = 0, wvalid = 0, bready = 0, arvalid = 0, rready = 0;
     reg [31:0] wdata = 0;
     reg [3:0] wstrb = 0;
@@ -25,7 +26,7 @@ module tb_aes128_ti_axi;
     localparam [127:0] CT = 128'h69c4e0d86a7b0430d8cdb78070b4c55a;
 
     aes128_ti_rtl_v1_0 #(
-        .C_S_AXI_ADDR_WIDTH(8),
+        .C_S_AXI_ADDR_WIDTH(12),
         .ENABLE_EXTERNAL_TRIGGER(ENABLE_EXTERNAL_TRIGGER)
     ) dut (
         .s_axi_aclk(clk), .s_axi_aresetn(reset_n),
@@ -54,7 +55,7 @@ module tb_aes128_ti_axi;
 
     // Independent AW/W drivers deliberately exercise all arrival orders.
     task send_aw;
-        input [7:0] addr;
+        input [C_S_AXI_ADDR_WIDTH-1:0] addr;
         input integer delay_cycles;
         begin
             repeat (delay_cycles) @(negedge clk);
@@ -86,7 +87,7 @@ module tb_aes128_ti_axi;
     endtask
 
     task axi_write;
-        input [7:0] addr;
+        input [C_S_AXI_ADDR_WIDTH-1:0] addr;
         input [31:0] data;
         input [3:0] strobe;
         input integer aw_delay, w_delay, response_delay;
@@ -106,7 +107,7 @@ module tb_aes128_ti_axi;
     endtask
 
     task send_ar;
-        input [7:0] addr;
+        input [C_S_AXI_ADDR_WIDTH-1:0] addr;
         begin
             @(negedge clk);
             araddr = addr;
@@ -119,7 +120,7 @@ module tb_aes128_ti_axi;
     endtask
 
     task axi_read;
-        input [7:0] addr;
+        input [C_S_AXI_ADDR_WIDTH-1:0] addr;
         input integer response_delay;
         input [1:0] expected_resp;
         output [31:0] data;
