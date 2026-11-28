@@ -2,13 +2,16 @@
 
 This repository contains examples of cryptographic hardware designs mainly for side-channel attack research.
 Each example can be implemented on ChipWhisperer CW305 FPGA and SAKURA-X FPGA using our FPGA shell.
-For block design examples for each board, please refer to each shell repository: [CW305](https://github.com/hal-lab-u-tokyo/cw305-shell) and [SAKURA-X](https://github.com/hal-lab-u-tokyo/sakura-x-shell/).
+For block design examples for each board, please refer to each shell repository: [CW305](https://github.com/hal-lab-u-tokyo/cw305-shell),
+[CW310](https://github.com/lila-tsukuba/cw310-shell),
+ [SAKURA-X](https://github.com/hal-lab-u-tokyo/sakura-x-shell/).
 
 # Verified boards/tools
-* Vivado/Vitis 2023.2
+* Vivado/Vitis 2025.2
 * ChipWhisperer CW305 board
+* ChipWhisperer CW310 board
 * Kintex-7 FPGA on SAKURA-X board
-* ZCU-104 Evaluation Kit
+* ZCU-104 Evaluation Kit (not all IP cores are verified on this board)
 
 ## Note
 Different versions of Vivado/Vitis may generate different address maps for register interfaces.
